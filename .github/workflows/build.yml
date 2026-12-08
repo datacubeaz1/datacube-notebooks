@@ -27,3 +27,5 @@ jobs:
           test -f dist/files/python-03-funksiyalar-dovrler.ipynb
           test -f dist/files/python-04-numpy.ipynb
           test -f dist/files/datasets/magaza_satis.csv
+          test -f dist/files/python-05-pandas.ipynb
+          test -f dist/files/datasets/sifarisler.csv
