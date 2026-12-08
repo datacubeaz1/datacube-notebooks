@@ -23,3 +23,5 @@ jobs:
         run: |
           test -f dist/files/modul11-tarif.ipynb
           test -f dist/files/datasets/users_behavior.csv
+          test -f dist/files/python-02-data-novleri.ipynb
+          test -f dist/files/python-03-funksiyalar-dovrler.ipynb
