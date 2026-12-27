@@ -1,0 +1,33 @@
+{
+  "name": "datacube-bridge",
+  "version": "0.1.0",
+  "description": "Lets the DataCube lesson page save, restore and submit the open notebook.",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "jupyter labextension build ."
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "~4.4.0"
+  },
+  "dependencies": {
+    "@jupyterlab/application": "~4.4.0",
+    "@jupyterlab/notebook": "~4.4.0"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "labextension",
+    "sharedPackages": {
+      "@jupyterlab/notebook": {
+        "bundled": false,
+        "singleton": true,
+        "requiredVersion": "^4.4.0"
+      }
+    }
+  },
+  "overrides": {
+    "webpack": "5.94.0"
+  }
+}

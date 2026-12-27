@@ -221,3 +221,7 @@ __marimo__/
 
 # JupyterLite build state
 .jupyterlite.doit.db
+
+# Bridge extension build
+bridge/node_modules/
+bridge/labextension/

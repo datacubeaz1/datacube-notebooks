@@ -29,6 +29,17 @@ jupyter lite build --contents content --output-dir dist
 python -m http.server --directory dist 8100   # http://localhost:8100/lab/
 ```
 
+## The platform bridge
+
+`bridge/` is a small JupyterLab extension that lets the lesson page on
+datacube.az autosave, restore and submit the open notebook (`postMessage`,
+accepted only from the platform's own origin). To include it in a local build:
+
+```bash
+cd bridge && npm ci && npm test && npm run build
+cp -r labextension "$(python -c 'import sys; print(sys.prefix)')/share/jupyter/labextensions/datacube-bridge"
+```
+
 ## Publishing
 
 Every push to `main` builds the lab and publishes it to the `datacube-lab`

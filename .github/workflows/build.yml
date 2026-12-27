@@ -21,11 +21,24 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: pip install -r requirements.txt
+      - name: Build the platform bridge extension
+        run: |
+          cd bridge
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+          target="$(python -c 'import sys; print(sys.prefix)')/share/jupyter/labextensions"
+          mkdir -p "$target"
+          cp -r labextension "$target/datacube-bridge"
       - run: jupyter lite build --contents content --output-dir dist
       - name: Datasets and notebooks are in the build
         run: |
           test -f dist/files/modul11-tarif.ipynb
+          grep -q datacube-bridge dist/jupyter-lite.json
           test -f dist/files/datasets/users_behavior.csv
           test -f dist/files/python-02-data-novleri.ipynb
           test -f dist/files/python-03-funksiyalar-dovrler.ipynb

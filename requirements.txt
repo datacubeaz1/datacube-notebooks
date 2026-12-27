@@ -3,3 +3,5 @@
 jupyterlite-core==0.6.4
 jupyterlite-pyodide-kernel==0.6.1
 jupyter-server
+# Builds bridge/, the extension that talks to the lesson page.
+jupyterlab~=4.4.0
