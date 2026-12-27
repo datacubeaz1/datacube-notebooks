@@ -29,15 +29,17 @@ jupyter lite build --contents content --output-dir dist
 python -m http.server --directory dist 8100   # http://localhost:8100/lab/
 ```
 
-## Publishing (Cloudflare Pages)
+## Publishing
 
-Create a Pages project from this repository with:
+Every push to `main` builds the lab and publishes it to the `datacube-lab`
+Cloudflare Pages project (`.github/workflows/build.yml`). It needs two
+repository secrets:
 
-| Setting | Value |
+| Secret | Value |
 |---|---|
-| Build command | `pip install -r requirements.txt && jupyter lite build --contents content --output-dir dist` |
-| Build output directory | `dist` |
-| Environment variable | `PYTHON_VERSION` = `3.12` |
+| `CLOUDFLARE_API_TOKEN` | Token with only Account > Cloudflare Pages > Edit |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID |
 
-Every push to `main` rebuilds the lab. The platform's `NEXT_PUBLIC_LAB_URL`
-points at the Pages (or custom-domain) address.
+Cloudflare Pages accepts files up to 25 MB, so split larger datasets.
+The platform's `NEXT_PUBLIC_LAB_URL` points at the Pages (or custom-domain)
+address.
