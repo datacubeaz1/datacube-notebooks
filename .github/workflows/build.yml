@@ -47,6 +47,9 @@ jobs:
           test -f dist/files/python-05-pandas.ipynb
           test -f dist/files/datasets/sifarisler.csv
           test -f dist/files/datasets/titanic.csv
+          test -f dist/files/datasets/online_retail.csv
+          test -f dist/files/datasets/online_shoppers.csv
+          test -f dist/files/datasets/hr_attrition.csv
           test -f dist/files/datasets/hr/employees.csv
           test -f dist/files/datasets/hr/departments.csv
           test -f dist/files/datasets/hr/dual.csv
